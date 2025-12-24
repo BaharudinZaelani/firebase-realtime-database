@@ -32,7 +32,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 md:p-8">
+    <div className="bg-linear-to-br from-gray-50 to-gray-100 md:p-8 h-screen">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Live Comments Section - Takes 2/3 on large screens */}
@@ -45,8 +45,8 @@ function App() {
           </div>
 
           {/* Input Section - Takes 1/3 on large screens */}
-          <div className="lg:col-span-1 absolute md:static bottom-0 right-0 left-0">
-            <div className="bg-white rounded-2xl shadow-xl p-6 flex flex-col">
+          <div className="absolute md:static bottom-0 right-0 left-0">
+            <div className="md:bg-white rounded-2xl md:shadow-xl p-6 flex flex-col">
               <div className="flex-1 flex flex-col">
                 <div>
                   <div>

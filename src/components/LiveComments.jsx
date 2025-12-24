@@ -58,17 +58,28 @@ export default function LiveComments() {
     if (!timestamp) return "Baru saja";
 
     try {
-      const date = timestamp.toDate();
+      // Validasi timestamp
+      const date = new Date(timestamp);
+
+      // Cek apakah date valid
+      if (isNaN(date.getTime())) {
+        return "Baru saja";
+      }
+
       const now = new Date();
       const diffInMinutes = Math.floor((now - date) / (1000 * 60));
 
       if (diffInMinutes < 1) return "Baru saja";
       if (diffInMinutes < 60) return `${diffInMinutes} menit yang lalu`;
-      if (diffInMinutes < 1440)
-        return `${Math.floor(diffInMinutes / 60)} jam yang lalu`;
+      if (diffInMinutes < 1440) {
+        const hours = Math.floor(diffInMinutes / 60);
+        return `${hours} jam yang lalu`;
+      }
 
+      // Format untuk lebih dari 1 hari
       return format(date, "dd MMM yyyy, HH:mm", { locale: id });
-    } catch (_e) {
+    } catch (e) {
+      console.error("Error formatting timestamp:", e);
       return "Baru saja";
     }
   };
